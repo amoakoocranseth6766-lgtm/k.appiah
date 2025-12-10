@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K.APPIAH CARPENTRY AND MORE</title>
+  <!-- Font Awesome for social media icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #808080; /* Gray background */
+      color: #333;
+    }
+    header {
+      background-color: #2c3e50;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    header img {
+      height: 80px;
+      width: auto;
+      margin-top: 10px;
+
+header {
+  background: url('title-bg.jpg') no-repeat center center/cover;
+  color: white;
+  padding: 60px 20px;
+  text-align: center;
+  position: relative;
+}
+
+header::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5); /* dark overlay for readability */
+  z-index: 0;
+}
+
+header h1, header img {
+  position: relative;
+  z-index: 1; /* keeps text/logo above overlay */
+}
+
+
+
+    }
+    nav {
+      background-color: #34495e;
+      display: flex;
+      justify-content: center;
+      padding: 10px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    nav a.active-link {
+      color: #f39c12;
+      border-bottom: 2px solid #f39c12;
+    }
+    nav a:hover {
+      color: #f39c12;
+    }
+    .section {
+      display: none;
+      padding: 40px;
+      text-align: center;
+    }
+    .active {
+      display: block;
+    }
+    /* Gallery */
+    .filter-buttons {
+      margin-bottom: 20px;
+    }
+    .filter-buttons button {
+      margin: 5px;
+      padding: 10px 15px;
+      border: none;
+      background-color: #34495e;
+      color: white;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    .filter-buttons button:hover {
+      background-color: #f39c12;
+    }
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+    .gallery img {
+      width: 250px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+    /* Lightbox */
+    #lightbox {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+    #lightbox img {
+      max-width: 90%;
+      max-height: 80%;
+      border: 4px solid white;
+      border-radius: 8px;
+    }
+    footer {
+      background-color: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+    .social-icons {
+      margin-top: 15px;
+    }
+    .social-icons a {
+      color: white;
+      margin: 0 10px;
+      font-size: 24px;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .social-icons a:hover {
+      color: #f39c12;
+    }
+  </style>
+</head>
+<body>
+<header>
+    <h1>K.APPIAH CARPENTRY AND MORE</h1>
+    <img src="Images/Copilot_20251205_054931.png" alt="Company Logo">
+  </header>
+ 
+
+  <nav>
+    <a onclick="showPage('home', this)" class="active-link">Home</a>
+    <a onclick="showPage('gallery', this)">Gallery</a>
+    <a onclick="showPage('about', this)">About</a>
+    <a onclick="showPage('services', this)">Services</a>
+    <a onclick="showPage('contact', this)">Contact</a>
+    <a onclick="showPage('blog', this)">Blog</a>
+  </nav>
+
+  <!-- Sections -->
+  <section id="home" class="section active">
+    <h2>Welcome</h2>
+    <p>Welcome to K.APPIAH CARPENTRY AND MORE — where creativity meets craftsmanship. Our story is one of passion, dedication, and artistry, built on the belief that furniture is more than wood and nails; it is the foundation of comfort, beauty, and identity in every space. We don’t just build furniture — we craft experiences. Each project is a journey of imagination, design, and skill, shaped by our commitment to excellence and attention to detail.
+
+From custom kitchens and wardrobes to elegant living rooms, bedrooms, mirror designs, and professional office setups, our portfolio reflects years of experience and a vision to transform spaces. Every piece we create is designed to inspire, endure, and tell a story that belongs to you.
+
+Step inside our gallery and discover how we combine traditional craftsmanship with modern design to bring your vision to life. Thank you for visiting — your dream space begins here, and we look forward to building something extraordinary together.</p>
+  </section>
+  <div class="testimonials">
+  <h3>What Our Clients Say</h3>
+  <blockquote>“They transformed our kitchen beautifully — precise, creative, and professional.”</blockquote>
+  <blockquote>“The wardrobe design was beyond expectations. Highly recommended!”</blockquote>
+</div>
+
+
+  <section id="gallery" class="section">
+    <h2>Portfolio Gallery</h2>
+    <!-- Filter Buttons -->
+    <div class="filter-buttons">
+      <button onclick="filterGallery('all')">All</button>
+      <button onclick="filterGallery('kitchen')">Kitchen</button>
+      <button onclick="filterGallery('wardrobe')">Wardrobe</button>
+      <button onclick="filterGallery('livingroom')">Living Room</button>
+      <button onclick="filterGallery('bedroom')">Bedroom</button>
+      <button onclick="filterGallery('mirror')">Mirror Design</button>
+      <button onclick="filterGallery('office')">Office</button>
+    </div>
+
+<div class="gallery">
+  <!-- Kitchen -->
+  <img src="Images/download (10).jpeg" alt="Kitchen Design" class="kitchen" onclick="openLightbox(this.src)">
+  <img src="Images/Modern Kitchen Looks.jpeg" alt="Kitchen Design" class="kitchen" onclick="openLightbox(this.src)">
+  <img src="Images/download (13).jpeg" alt="Kitchen Design" class="kitchen" onclick="openLightbox(this.src)">
+  <img src="Images/Modern Luxury Kitchen with Marble Backsplash.jpeg" alt="Kitchen Design" class="kitchen" onclick="openLightbox(this.src)">
+
+  <!-- Wardrobe -->
+  <img src="Images/mjh.jpeg" alt="Wardrobe Design" class="wardrobe" onclick="openLightbox(this.src)">
+  <img src="wardrobe2.jpg" alt="Wardrobe Design" class="wardrobe" onclick="openLightbox(this.src)">
+  <img src="wardrobe3.jpg" alt="Wardrobe Design" class="wardrobe" onclick="openLightbox(this.src)">
+
+  <!-- Living Room -->
+  <img src="livingroom1.jpg" alt="Living Room" class="livingroom" onclick="openLightbox(this.src)">
+  <img src="livingroom2.jpg" alt="Living Room" class="livingroom" onclick="openLightbox(this.src)">
+  <img src="livingroom3.jpg" alt="Living Room" class="livingroom" onclick="openLightbox(this.src)">
+  <img src="livingroom4.jpg" alt="Living Room" class="livingroom" onclick="openLightbox(this.src)">
+
+  <!--Bedroom-->
+  <imag src="bedroom" alt="bedroom" class="bedroom" onclick="openLightbox (this.src)">
+</div>
+
+
+    <div class="gallery">
+      <img src="kitchen.jpg" alt="Kitchen Design" class="kitchen" onclick="openLightbox(this.src)">
+      <img src="wardrobe.jpg" alt="Wardrobe Design" class="wardrobe" onclick="openLightbox(this.src)">
+      <img src="livingroom.jpg" alt="Living Room" class="livingroom" onclick="openLightbox(this.src)">
+      <img src="bedroom.jpg" alt="Bedroom Design" class="bedroom" onclick="openLightbox(this.src)">
+      <img src="Images/A Continent Shining Through the Wall.jpeg" alt="Mirror Design" class="mirror" onclick="openLightbox(this.src)">
+      <img src="office.jpg" alt="Office Furniture" class="office" onclick="openLightbox(this.src)">
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <h2>About Us</h2>
+    <p>At K.APPIAH CARPENTRY AND MORE, we believe carpentry is more than construction — it is the art of shaping spaces that inspire comfort, beauty, and identity. Our journey began with a passion for wood and design, and has grown into a brand that blends traditional craftsmanship with modern creativity.
+
+We don’t just build furniture — we craft experiences. Each project is a collaboration with our clients, turning visions into handcrafted designs that elevate homes and workplaces. From sleek kitchens and stylish wardrobes to cozy bedrooms, elegant mirror designs, and professional office setups, our portfolio reflects years of dedication, artistry, and precision.
+
+Every piece we create is designed to last, to inspire, and to tell a story that belongs to you. At K.APPIAH CARPENTRY AND MORE, your dream space is our priority, and we are committed to delivering carpentry that feels personal, timeless, and true to your lifestyle.</p>
+  </section>
+
+  <section id="services" class="section">
+    <h2>Our Services</h2>
+    <p>From kitchens to offices, we craft furniture and designs tailored to your vision.</p>
+  </section>
+
+  <section id="contact" class="section">
+    <h2>Contact Us</h2>
+    <p>📞 +233-XXX-XXXXXX | ✉️ info@kappiahcarpentry.com</p>
+    <p>Follow us on social media for updates!</p>
+  </section>
+
+  <section id="blog" class="section">
+    <h2>Blog</h2>
+    <p>Coming soon: tips, updates, and stories from our carpentry journey.</p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 K.APPIAH CARPENTRY AND MORE. All rights reserved.</p>
+    <div class="social-icons">
+      <!-- Replace # with your actual social media links -->
+      <a href="https://facebook.com/yourpage" target="_blank"><i class="fab fa-facebook"></i></a>
+      <a href="https://instagram.com/yourpage" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://wa.me/233XXXXXXXXX" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://youtube.com/yourchannel" target="_blank"><i class="fab fa-youtube"></i></a>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="">
+  </div>
+
+  <script>
+    function showPage(pageId, linkElement) {
+      const sections = document.querySelectorAll('.section');
+      sections.forEach(section => section.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+
+      const navLinks = document.querySelectorAll('nav a');
+      navLinks.forEach(link => link.classList.remove('active-link'));
+      linkElement.classList.add('active-link');
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').style.display = 'flex';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').style.display = 'none';
+    }
+
+    function filterGallery(category) {
+      const images = document.querySelectorAll('.gallery img');
+      images.forEach(img => {
+        if (category === 'all' || img.classList.contains(category)) {
+          img.style.display = 'block';
+        } else {
+          img.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
